@@ -428,3 +428,62 @@
 									</div>
 								</div>
 							</section>
+
+					</div>
+
+				<!-- Footer Buttons -->
+					<footer id="footer">
+						<div class="footer-navigation-buttons">
+							<a href="index.html" class="button large">Services & Visual Solutions</a>
+							<a href="contact.html" class="button primary large">Contact Us</a>
+						</div>
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; Aura BioVisuals Studio</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+			<!-- Sequential Scroll Fade-In Script for Team Cards -->
+			<script>
+				document.addEventListener("DOMContentLoaded", function () {
+					const cards = document.querySelectorAll(".team-card");
+
+					const observerOptions = {
+						root: null,
+						threshold: 0.15,
+						rootMargin: "0px 0px -50px 0px"
+					};
+
+					const observer = new IntersectionObserver((entries, observer) => {
+						entries.forEach(entry => {
+							if (entry.isIntersecting) {
+								cards.forEach((card, index) => {
+									setTimeout(() => {
+										card.classList.add("fade-in-visible");
+									}, index * 200);
+								});
+								observer.disconnect();
+							}
+						});
+					}, observerOptions);
+
+					if (cards.length > 0) {
+						observer.observe(cards[0]);
+					}
+				});
+			</script>
+
+	</body>
+</html>
