@@ -7,18 +7,17 @@
 		<title>About Us | Aura BioVisuals Studio</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		
+
 		<!-- Favicon for Browser Tab Logo -->
 		<link rel="icon" type="image/png" href="images/favicon.png" />
 
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<style>
-			/* --- 1. Global Dark Solid Background --- */
+			/* --- 1. Global Solid Dark Slate/Navy Background --- */
 			body {
-				background-color: #0b0f19 !important;
+				background-color: #0e131f !important;
 				background-image: none !important;
-				color: rgba(255, 255, 255, 0.85);
 			}
 
 			/* Make Outer Wrappers Transparent */
@@ -26,30 +25,7 @@
 				background: transparent !important;
 			}
 
-			/* --- 2. Glassmorphism Main Container & Nav --- */
-			#main {
-				background: rgba(255, 255, 255, 0.08) !important;
-				backdrop-filter: blur(20px) !important;
-				-webkit-backdrop-filter: blur(20px) !important;
-				border: 1px solid rgba(255, 255, 255, 0.15) !important;
-				box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4) !important;
-				border-radius: 16px;
-				margin-top: 1.5em;
-				margin-bottom: 2em;
-			}
-
-			#nav {
-				background: rgba(255, 255, 255, 0.05) !important;
-				backdrop-filter: blur(15px) !important;
-				-webkit-backdrop-filter: blur(15px) !important;
-				border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-			}
-
-			article.post, section.post {
-				background: transparent !important;
-			}
-
-			/* --- 3. Header Logo & Full Title Styling --- */
+			/* --- 2. Header Logo & Title Styling (No Border, Clean Layout) --- */
 			#header .logo {
 				border: none !important;
 				padding: 0;
@@ -82,7 +58,27 @@
 				font-weight: 600;
 			}
 
-			/* --- 4. Dropdown Menu for Services --- */
+			/* --- 3. Container Styling --- */
+			#main {
+				background: rgba(255, 255, 255, 0.08) !important;
+				backdrop-filter: blur(20px) !important;
+				-webkit-backdrop-filter: blur(20px) !important;
+				border: 1px solid rgba(255, 255, 255, 0.15) !important;
+				box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4) !important;
+				border-radius: 16px;
+				margin-top: 1.5em;
+				margin-bottom: 2em;
+				padding: 3em 2.5em;
+			}
+
+			#nav {
+				background: rgba(255, 255, 255, 0.05) !important;
+				backdrop-filter: blur(15px) !important;
+				-webkit-backdrop-filter: blur(15px) !important;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+			}
+
+			/* --- 4. CSS Dropdown Menu for Services --- */
 			#nav ul.links li.has-dropdown {
 				position: relative;
 			}
@@ -124,167 +120,107 @@
 				color: #ffffff !important;
 			}
 
-			/* --- 5. Tri-Color Glow Behind Title --- */
-			header.major {
-				position: relative;
-				display: inline-block;
-				padding: 2em 3em;
-				z-index: 2;
-			}
-
-			header.major h2, header.major p {
-				color: #ffffff !important;
-			}
-
-			header.major::before {
-				content: '';
-				position: absolute;
-				top: 50%;
-				left: 50%;
-				transform: translate(-50%, -50%) rotate(-15deg);
-				width: 110%;
-				height: 140%;
-				background: linear-gradient(
-					125deg, 
-					rgba(204, 255, 0, 0.3) 0%, 
-					rgba(0, 82, 255, 0.35) 50%, 
-					rgba(255, 20, 147, 0.3) 100%
-				);
-				filter: blur(45px);
-				border-radius: 40px;
-				z-index: -1;
-				pointer-events: none;
-				opacity: 0.85;
-			}
-
-			.section-subheading {
-				text-align: center !important;
-				margin-top: 2em;
-				margin-bottom: 1em;
-				color: #ffffff !important;
+			/* --- 5. Team Section Styling --- */
+			.team-section {
+				max-width: 960px;
+				margin: 0 auto;
 			}
 
 			.team-section-heading {
-				margin-top: 5em !important;
-				margin-bottom: 1.5em;
+				text-align: center;
+				font-size: 1.25em;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: #ffffff !important;
+				margin-bottom: 2em;
 			}
 
-			/* --- 6. Elevated White Road Slider for Client Logos --- */
-			.logo-slider-container {
-				overflow: hidden;
-				padding: 25px 0;
-				background: #ffffff;
-				white-space: nowrap;
-				margin: 2em 0 4em 0;
-				border-radius: 12px;
-				box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 5px 15px rgba(0, 0, 0, 0.2);
-				position: relative;
-				z-index: 5;
-				border: 1px solid rgba(255, 255, 255, 0.8);
-			}
-			.logo-slider {
-				display: inline-block;
-				animation: 35s slide infinite linear;
-			}
-			.logo-slider img {
-				height: 50px;
-				width: auto;
-				margin: 0 35px;
-				vertical-align: middle;
-				opacity: 0.85;
-				transition: opacity 0.3s, transform 0.3s;
-			}
-			.logo-slider img:hover {
-				opacity: 1;
-				transform: scale(1.05);
-			}
-			@keyframes slide {
-				from { transform: translateX(0); }
-				to { transform: translateX(-50%); }
-			}
-
-			/* --- 7. Team Glass Cards --- */
-			.team-grid {
+			.team-list {
 				display: flex;
 				flex-direction: column;
-				gap: 25px;
-				margin-top: 2em;
-				text-align: left;
+				gap: 1.25em;
 			}
+
 			.team-card {
-				background: rgba(255, 255, 255, 0.05);
-				backdrop-filter: blur(10px);
-				-webkit-backdrop-filter: blur(10px);
-				padding: 25px 30px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1.5em;
+				background: rgba(255, 255, 255, 0.07);
+				border: 1px solid rgba(255, 255, 255, 0.14);
 				border-radius: 12px;
-				border: 1px solid rgba(255, 255, 255, 0.12);
+				padding: 1.15em 1.5em;
+				transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+			}
+
+			.team-card:hover {
+				transform: translateY(-2px);
+				background: rgba(255, 255, 255, 0.1);
+				border-color: rgba(255, 255, 255, 0.25);
+			}
+
+			.team-member-identity {
 				display: flex;
 				align-items: center;
-				gap: 25px;
-
-				/* Scroll Fade-In Initial State */
-				opacity: 0;
-				transform: translateY(30px);
-				transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+				gap: 1.15em;
+				flex: 1.15;
+				min-width: 0;
 			}
 
-			.team-card.fade-in-visible {
-				opacity: 1;
-				transform: translateY(0);
-			}
-
-			.team-header {
-				display: flex;
-				align-items: center;
-				gap: 15px;
-				min-width: 280px;
-				flex-shrink: 0;
-			}
 			.team-avatar {
-				width: 65px;
-				height: 65px;
+				width: 64px;
+				height: 64px;
 				border-radius: 50%;
 				object-fit: cover;
-				border: 2px solid rgba(255, 255, 255, 0.3);
+				object-position: center top;
 				flex-shrink: 0;
+				border: 2px solid rgba(255, 255, 255, 0.22);
 			}
-			.team-card h3 {
-				margin: 0;
-				font-size: 1.1em;
-				line-height: 1.2;
+
+			.team-member-meta h3 {
+				margin: 0 0 0.2em 0;
+				font-size: 0.95em;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
 				color: #ffffff !important;
 			}
-			.team-card .title {
-				color: #38bdf8;
-				font-size: 0.82em;
-				font-weight: 600;
-				display: block;
-				margin-top: 4px;
-				line-height: 1.3;
-			}
-			.team-card p {
+
+			.team-member-role {
 				margin: 0;
-				font-size: 0.85em;
-				line-height: 1.5;
-				color: rgba(255, 255, 255, 0.8) !important;
+				font-size: 0.88em;
+				color: #8cc9ff;
+				line-height: 1.35;
+			}
+
+			.team-member-bio {
+				flex: 1.35;
+				margin: 0;
+				font-size: 0.9em;
+				line-height: 1.55;
+				color: rgba(255, 255, 255, 0.85);
 			}
 
 			@media screen and (max-width: 736px) {
+				#main {
+					padding: 2em 1.25em;
+				}
 				.team-card {
 					flex-direction: column;
 					align-items: flex-start;
-					gap: 12px;
+					gap: 0.9em;
 				}
-				.team-header { min-width: 100%; }
+				.team-member-bio {
+					width: 100%;
+				}
 			}
 
-			/* --- 8. Footer Action Buttons --- */
+			/* --- 6. Custom Action Buttons in Footer --- */
 			#footer {
 				background: transparent !important;
 				display: flex;
 				justify-content: center;
 				align-items: center;
-				padding: 5em 2em;
+				padding: 4em 2em;
 				text-align: center;
 			}
 			.footer-navigation-buttons {
@@ -303,7 +239,7 @@
 	<body class="is-preload">
 
 		<!-- Wrapper -->
-			<div id="wrapper">
+			<div id="wrapper" class="fade-in">
 
 				<!-- Header -->
 					<header id="header">
@@ -319,9 +255,9 @@
 							<li class="has-dropdown">
 								<a href="index.html">Services & Visual Solutions</a>
 								<ul class="dropdown-menu">
-									<li><a href="figures.html">1. Figures, Graphical Abstracts & Medical Illustrations</a></li>
-									<li><a href="journal-covers.html">2. Scientific Journal Cover Designs</a></li>
-									<li><a href="logos.html">3. Logos for Research Groups & Industry</a></li>
+									<li><a href="figures.html">1. Grants, Figures & Graphical Abstracts</a></li>
+									<li><a href="journal-covers.html">2. Journal Covers & Press Releases</a></li>
+									<li><a href="logos.html">3. Lab Branding & Pitch Decks</a></li>
 									<li><a href="3d-models.html">4. 3D Molecular & Cellular Models</a></li>
 								</ul>
 							</li>
@@ -329,102 +265,82 @@
 							<li><a href="contact.html">Contact Us</a></li>
 						</ul>
 						<ul class="icons">
-							<li><a href="https://www.linkedin.com/company/aura-biovisuals-studio/" target="_blank" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-							<li><a href="https://www.instagram.com/aurabiovisuals/" target="_blank" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-							<li><a href="https://x.com/AuraBioVisuals" target="_blank" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+							<li><a href="https://linkedin.com" target="_blank" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+							<li><a href="https://instagram.com" target="_blank" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+							<li><a href="https://twitter.com" target="_blank" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
 						</ul>
 					</nav>
 
-				<!-- Main -->
+				<!-- Main Container -->
 					<div id="main">
+						<section class="team-section">
+							<h2 class="team-section-heading">Our Team</h2>
 
-						<!-- About Us Section -->
-							<section class="post">
-								<header class="major">
-									<h2>About Us</h2>
-									<p>Aura BioVisuals Studio is driven by a multidisciplinary advisory structure combining high-end scientific visual design with advanced pharmaceutical and engineering expertise.</p>
-								</header>
-
-								<h3 class="section-subheading">TRUSTED COLLABORATIONS & ACADEMIC INSTITUTIONS</h3>
-								
-								<div class="logo-slider-container">
-									<div class="logo-slider">
-										<!-- Group 1 -->
-										<img src="images/logo-3.png" alt="Collaborator Logo" />
-										<img src="images/logo-5.png" alt="Collaborator Logo" />
-										<img src="images/logo-7.png" alt="Collaborator Logo" />
-										<img src="images/logo-8.png" alt="Collaborator Logo" />
-										<img src="images/logo-9.png" alt="Collaborator Logo" />
-										<img src="images/logo-10.png" alt="Collaborator Logo" />
-										<img src="images/logo-11.png" alt="Collaborator Logo" />
-										<img src="images/logo-12.png" alt="Collaborator Logo" />
-										<img src="images/logo-14.png" alt="Collaborator Logo" />
-										<img src="images/logo-16.png" alt="Collaborator Logo" />
-										<img src="images/logo-17.png" alt="Collaborator Logo" />
-										<img src="images/logo-18.png" alt="Collaborator Logo" />
-
-										<!-- Group 2 (Duplicated) -->
-										<img src="images/logo-3.png" alt="Collaborator Logo" />
-										<img src="images/logo-5.png" alt="Collaborator Logo" />
-										<img src="images/logo-7.png" alt="Collaborator Logo" />
-										<img src="images/logo-8.png" alt="Collaborator Logo" />
-										<img src="images/logo-9.png" alt="Collaborator Logo" />
-										<img src="images/logo-10.png" alt="Collaborator Logo" />
-										<img src="images/logo-11.png" alt="Collaborator Logo" />
-										<img src="images/logo-12.png" alt="Collaborator Logo" />
-										<img src="images/logo-14.png" alt="Collaborator Logo" />
-										<img src="images/logo-16.png" alt="Collaborator Logo" />
-										<img src="images/logo-17.png" alt="Collaborator Logo" />
-										<img src="images/logo-18.png" alt="Collaborator Logo" />
-									</div>
-								</div>
-
-								<!-- Management Team Title -->
-								<h3 class="section-subheading team-section-heading">OUR MANAGEMENT TEAM</h3>
-								
-								<div class="team-grid">
-									<div class="team-card">
-										<div class="team-header">
-											<img src="images/Parinaz.png" alt="Parinaz Ghanbari" class="team-avatar" />
-											<div>
-												<h3>Parinaz Ghanbari</h3>
-												<span class="title">Founder & Art Director | Senior Scientific Illustrator</span>
-											</div>
+							<div class="team-list">
+								<!-- Parinaz Ghanbari -->
+								<article class="team-card">
+									<div class="team-member-identity">
+										<img src="images/parinaz.png" alt="Parinaz Ghanbari" class="team-avatar" />
+										<div class="team-member-meta">
+											<h3>Parinaz Ghanbari</h3>
+											<p class="team-member-role">Founder &amp; Art Director | Senior Scientific Illustrator</p>
 										</div>
-										<p>Expert in 3D/2D biomedical visuals, scientific journal covers, and complex data visualization for competitive research funding.</p>
 									</div>
+									<p class="team-member-bio">
+										Expert in 3D/2D biomedical visuals, scientific journal covers, and complex data visualization for competitive research funding.
+									</p>
+								</article>
 
-									<div class="team-card">
-										<div class="team-header">
-											<img src="images/Babak.png" alt="Babak Mamnoon, Ph.D." class="team-avatar" />
-											<div>
-												<h3>Babak Mamnoon, Ph.D.</h3>
-												<span class="title">Senior Scientific Advisor – Pharmaceutical & Computational Sciences</span>
-											</div>
+								<!-- Babak Mamnoon -->
+								<article class="team-card">
+									<div class="team-member-identity">
+										<img src="images/babak.png" alt="Babak Mamnoon, Ph.D." class="team-avatar" />
+										<div class="team-member-meta">
+											<h3>Babak Mamnoon, Ph.D.</h3>
+											<p class="team-member-role">Senior Scientific Advisor - Pharmaceutical &amp; Computational Sciences</p>
 										</div>
-										<p>Specializes in molecular modeling, targeted drug delivery systems, and ensuring scientific accuracy across biomedical illustrations.</p>
 									</div>
+									<p class="team-member-bio">
+										Specializes in molecular modeling, targeted drug delivery systems, and ensuring scientific accuracy across biomedical illustrations.
+									</p>
+								</article>
 
-									<div class="team-card">
-										<div class="team-header">
-											<img src="images/Anika.png" alt="Anika Chopra, Ph.D." class="team-avatar" />
-											<div>
-												<h3>Anika Chopra, Ph.D.</h3>
-												<span class="title">Scientific & Technical Consultant – Engineering Systems</span>
-											</div>
+								<!-- Anika Chopra -->
+								<article class="team-card">
+									<div class="team-member-identity">
+										<img src="images/anika.png" alt="Anika Chopra, Ph.D." class="team-avatar" />
+										<div class="team-member-meta">
+											<h3>Anika Chopra, Ph.D.</h3>
+											<p class="team-member-role">Scientific &amp; Technical Consultant - Engineering Systems</p>
 										</div>
-										<p>Consultant in complex systems architecture, technical modeling, and industrial simulation frameworks.</p>
 									</div>
-								</div>
-							</section>
+									<p class="team-member-bio">
+										Consultant in complex systems architecture, technical modeling, and industrial simulation frameworks.
+									</p>
+								</article>
 
+								<!-- Erin T Brown (New Contributing Member) -->
+								<article class="team-card">
+									<div class="team-member-identity">
+										<img src="images/erin.png" alt="Erin T Brown" class="team-avatar" />
+										<div class="team-member-meta">
+											<h3>Erin T Brown</h3>
+											<p class="team-member-role">Contributing Scientific Artist &amp; Visualizer</p>
+										</div>
+									</div>
+									<p class="team-member-bio">
+										Background in Microbiology from Texas State University, contributing to scientific visualization and visual communication projects.
+									</p>
+								</article>
+							</div>
+						</section>
 					</div>
 
-				<!-- Footer Buttons -->
+				<!-- Footer with Buttons -->
 					<footer id="footer">
 						<div class="footer-navigation-buttons">
-							<a href="index.html" class="button large">Services & Visual Solutions</a>
-							<a href="contact.html" class="button primary large">Contact Us</a>
+							<a href="index.html" class="button large">Services</a>
+							<a href="contact.html" class="button primary large">Discuss Project</a>
 						</div>
 					</footer>
 
@@ -443,36 +359,6 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
-
-			<!-- Sequential Scroll Fade-In Script for Team Cards -->
-			<script>
-				document.addEventListener("DOMContentLoaded", function () {
-					const cards = document.querySelectorAll(".team-card");
-
-					const observerOptions = {
-						root: null,
-						threshold: 0.15,
-						rootMargin: "0px 0px -50px 0px"
-					};
-
-					const observer = new IntersectionObserver((entries, observer) => {
-						entries.forEach(entry => {
-							if (entry.isIntersecting) {
-								cards.forEach((card, index) => {
-									setTimeout(() => {
-										card.classList.add("fade-in-visible");
-									}, index * 200);
-								});
-								observer.disconnect();
-							}
-						});
-					}, observerOptions);
-
-					if (cards.length > 0) {
-						observer.observe(cards[0]);
-					}
-				});
-			</script>
 
 	</body>
 </html>
